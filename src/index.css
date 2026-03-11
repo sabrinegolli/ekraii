@@ -1,0 +1,86 @@
+/* ── RESET & BASE ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --pink:     #e6c2bf;
+  --cream:    #fff6ea;
+  --green:    #26332c;
+  --rose:     #f6d4d2;
+  --gray:     #737373;
+  --pink-mid: #d4a8a4;
+  --pink-dark:#b8918d;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-arabic:  'Scheherazade New', serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  --radius-sm: 0.75rem;
+  --radius-md: 1.5rem;
+  --radius-lg: 2rem;
+  --radius-xl: 2.5rem;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  background: var(--cream);
+  color: var(--green);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: var(--font-body); }
+img { max-width: 100%; display: block; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 10px; }
+::selection { background: var(--pink); color: var(--green); }
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--pink-mid);
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--green);
+}
+
+/* ── CLICK SCALE EFFECT ── */
+a, button {
+  transition: transform 0.15s ease;
+}
+a:active, button:active {
+  transform: scale(1.07) !important;
+}
+
+/* ── GLOBAL RESPONSIVENESS ── */
+@media (max-width: 768px) {
+  .container { padding: 0 1.2rem; }
+  .section-title { font-size: clamp(1.6rem, 6vw, 2.4rem); }
+}
+@media (max-width: 480px) {
+  .container { padding: 0 1rem; }
+}

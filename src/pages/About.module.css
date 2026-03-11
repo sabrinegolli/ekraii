@@ -1,0 +1,159 @@
+.page { min-height: 100vh; }
+
+.hero {
+  padding: 10rem 2rem 5rem;
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.heroBlob {
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--pink) 0%, transparent 70%);
+  filter: blur(80px);
+  opacity: 0.18;
+  top: -200px; right: -100px;
+  pointer-events: none;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  font-weight: 300;
+  color: var(--green);
+  line-height: 1.1;
+}
+.subtitle {
+  margin-top: 1.2rem;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #737373;
+  max-width: 520px;
+}
+
+/* Name section */
+.section {
+  padding: 5rem 0;
+  background: var(--cream);
+}
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+@media (max-width: 700px) {
+  .twoCol { grid-template-columns: 1fr; gap: 2rem; }
+}
+.arabicBlock {
+  text-align: center;
+}
+.bigArabic {
+  font-family: var(--font-arabic);
+  font-size: clamp(4rem, 10vw, 7rem);
+  color: var(--green);
+  line-height: 1;
+}
+.arabicSub {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--pink-dark);
+  margin-top: 0.5rem;
+}
+.h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+  font-weight: 300;
+  color: var(--green);
+  margin-bottom: 1.2rem;
+  margin-top: 0.4rem;
+}
+.body {
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: #737373;
+}
+.arabicQuote {
+  margin-top: 1.4rem;
+  padding: 1rem 1.4rem;
+  border-left: 3px solid var(--pink);
+  background: rgba(230,194,191,0.1);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.arabicQuote p {
+  font-family: var(--font-arabic);
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--green);
+  direction: rtl;
+  text-align: right;
+}
+
+/* Story section */
+.storySection {
+  background: var(--green);
+  padding: 5rem 0;
+}
+.storyCard {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.h2light {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+  margin-top: 0.4rem;
+}
+.storyBody {
+  font-size: 0.97rem;
+  line-height: 1.9;
+  color: rgba(255,246,234,0.65);
+}
+
+/* Values */
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.valueCard {
+  background: white;
+  border: 1px solid var(--rose);
+  border-radius: var(--radius-md);
+  padding: 2rem 1.6rem;
+}
+.valueIcon {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: 0.8rem;
+}
+.valueTitle {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--green);
+  margin-bottom: 0.5rem;
+}
+.valueBody {
+  font-size: 0.87rem;
+  line-height: 1.75;
+  color: #737373;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .hero { padding: 7rem 1.5rem 3rem; }
+  .twoCol { grid-template-columns: 1fr; gap: 2rem; }
+  .section { padding: 3rem 0; }
+  .storySection { padding: 3rem 0; }
+  .valuesGrid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .valuesGrid { grid-template-columns: 1fr; }
+}

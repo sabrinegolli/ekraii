@@ -1,0 +1,202 @@
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 3rem;
+  background-image: url('/floral-bg.png');
+  background-size: cover;
+  background-position: center top;
+}
+
+.nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(80, 80, 80, 0.88);
+  z-index: 0;
+}
+.nav > * { position: relative; z-index: 1; }
+
+.logo {
+  font-family: var(--font-arabic);
+  font-size: 2rem;
+  color: #fff6ea;
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.logo:hover { opacity: 0.75; transform: scale(1.06); }
+
+.links {
+  display: flex;
+  gap: 2.2rem;
+  list-style: none;
+  align-items: center;
+}
+
+.link, .activeLink {
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255,246,234,0.65);
+  text-decoration: none;
+  transition: color 0.2s, transform 0.2s;
+  position: relative;
+  display: inline-block;
+}
+.link:hover { color: #fff6ea; transform: scale(1.08); }
+.activeLink { color: #fff6ea; }
+.activeLink::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0; right: 0;
+  height: 1.5px;
+  background: var(--pink);
+  border-radius: 10px;
+}
+
+.rightSide {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.langSwitcher {
+  display: flex;
+  gap: 0.2rem;
+  background: rgba(255,246,234,0.12);
+  border-radius: 100px;
+  padding: 0.2rem;
+}
+.langBtn {
+  background: none;
+  border: none;
+  padding: 0.25rem 0.6rem;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: rgba(255,246,234,0.5);
+  cursor: pointer;
+  transition: color 0.2s, transform 0.2s;
+}
+.langBtn:hover { color: #fff6ea; transform: scale(1.1); }
+.langActive {
+  background: var(--pink);
+  border: none;
+  padding: 0.25rem 0.6rem;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: #737373;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.joinBtn {
+  background: var(--pink);
+  color: #737373 !important;
+  padding: 0.55rem 1.4rem;
+  border-radius: 100px;
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: background 0.2s, transform 0.2s;
+  display: inline-block;
+}
+.joinBtn:hover { background: #fff6ea; transform: scale(1.06); }
+
+/* ── HAMBURGER ── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  z-index: 210;
+  transition: transform 0.2s;
+}
+.hamburger:hover { transform: scale(1.1); }
+.bar {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: #fff6ea;
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+.barOpen1 { transform: translateY(6.5px) rotate(45deg); }
+.barOpen2 { opacity: 0; }
+.barOpen3 { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ── MOBILE MENU ── */
+.mobileMenu {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url('/floral-bg.png');
+  background-size: cover;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+  z-index: 190;
+}
+.mobileMenu::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(80, 80, 80, 0.93);
+  z-index: 0;
+}
+.mobileMenu > * { position: relative; z-index: 1; }
+.mobileMenuOpen { opacity: 1; pointer-events: all; }
+
+.mobileLink {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 300;
+  color: #fff6ea;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color 0.2s, transform 0.2s;
+  display: inline-block;
+}
+.mobileLink:hover { color: var(--pink); transform: scale(1.06); }
+
+.mobileJoin {
+  background: var(--pink);
+  color: #737373 !important;
+  padding: 0.8rem 2.5rem;
+  border-radius: 100px;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-top: 1rem;
+  font-weight: 500;
+  transition: transform 0.2s;
+  display: inline-block;
+}
+.mobileJoin:hover { transform: scale(1.05); }
+
+.mobileLang {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .nav { padding: 1rem 1.5rem; }
+  .links { display: none; }
+  .rightSide { display: none; }
+  .hamburger { display: flex; }
+  .mobileMenu { display: flex; }
+}

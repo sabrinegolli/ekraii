@@ -1,0 +1,94 @@
+.footer {
+  background-image: url('/floral-bg.png');
+  background-size: cover;
+  background-position: center bottom;
+  padding: 4rem 2rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(80, 80, 80, 0.88);
+  z-index: 0;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--font-arabic);
+  font-size: 3rem;
+  color: #fff6ea;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 0.4rem;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.logo:hover { opacity: 0.75; transform: scale(1.06); }
+
+.tagline {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: rgba(255,246,234,0.45);
+  margin-bottom: 1.8rem;
+}
+
+.links {
+  display: flex;
+  gap: 1.8rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.links a {
+  color: rgba(255,246,234,0.45);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  transition: color 0.2s, transform 0.2s;
+  display: inline-block;
+}
+.links a:hover { color: var(--pink); transform: scale(1.08); }
+
+.divider {
+  width: 40px;
+  height: 1px;
+  background: rgba(255,246,234,0.2);
+  margin: 2rem 0;
+}
+
+.quote {
+  font-family: var(--font-arabic);
+  font-size: 1.4rem;
+  color: rgba(255,246,234,0.6);
+  margin-bottom: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: center;
+}
+.quote span {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: rgba(255,246,234,0.3);
+  font-weight: 300;
+}
+
+.copy {
+  margin-top: 1.5rem;
+  font-size: 0.7rem;
+  color: rgba(255,246,234,0.2);
+  letter-spacing: 0.08em;
+}

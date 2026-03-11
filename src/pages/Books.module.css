@@ -1,0 +1,193 @@
+.page { min-height: 100vh; }
+
+.hero {
+  padding: 10rem 2rem 4rem;
+  background: var(--green);
+}
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.1;
+}
+.subtitle {
+  margin-top: 1rem;
+  font-size: 1.05rem;
+  color: rgba(255,246,234,0.6);
+  max-width: 480px;
+}
+.stats {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+.stat span {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 300;
+  color: var(--pink);
+  display: block;
+}
+.stat p {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255,246,234,0.4);
+  margin-top: 0.2rem;
+}
+
+.content { padding: 3rem 0 6rem; background: var(--cream); }
+
+/* Filters */
+.filters {
+  background: white;
+  border: 1px solid var(--rose);
+  border-radius: var(--radius-md);
+  padding: 1.6rem;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.searchInput {
+  width: 100%;
+  padding: 0.75rem 1.1rem;
+  border: 1.5px solid var(--rose);
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--green);
+  background: var(--cream);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.searchInput:focus { border-color: var(--pink-mid); }
+.filterRow { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.filterGroup { display: flex; flex-direction: column; gap: 0.5rem; }
+.filterLabel {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pink-mid);
+}
+.pills { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.pill {
+  padding: 0.35rem 0.9rem;
+  border-radius: 100px;
+  border: 1.5px solid var(--rose);
+  background: transparent;
+  color: #737373;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.pill:hover { border-color: var(--pink-mid); color: var(--green); }
+.pillActive {
+  padding: 0.35rem 0.9rem;
+  border-radius: 100px;
+  border: 1.5px solid var(--green);
+  background: var(--green);
+  color: var(--cream);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+/* Table */
+.tableWrapper {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--rose);
+  background: white;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.table thead tr {
+  background: var(--green);
+}
+.table thead th {
+  padding: 1rem 1.2rem;
+  text-align: left;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255,246,234,0.6);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.table tbody tr {
+  border-bottom: 1px solid var(--rose);
+  transition: background 0.15s;
+}
+.table tbody tr:last-child { border-bottom: none; }
+.table tbody tr:hover { background: rgba(246,212,210,0.15); }
+.table tbody td {
+  padding: 1rem 1.2rem;
+  color: var(--green);
+  vertical-align: top;
+}
+.sessionCell {
+  font-family: var(--font-display);
+  font-size: 1rem !important;
+  color: var(--pink-mid) !important;
+  white-space: nowrap;
+}
+.titleCell {
+  font-family: var(--font-display);
+  font-size: 1.05rem !important;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.genreTag {
+  background: rgba(38,51,44,0.07);
+  color: var(--green);
+  font-size: 0.72rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+.langTag {
+  background: var(--rose);
+  color: var(--green);
+  font-size: 0.72rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+.notesCell {
+  font-style: italic;
+  color: #737373 !important;
+  font-size: 0.85rem !important;
+  max-width: 280px;
+  line-height: 1.6;
+}
+.empty {
+  text-align: center;
+  padding: 3rem;
+  color: #737373;
+}
+.dateCell {
+  font-size: 0.82rem !important;
+  color: #737373 !important;
+  white-space: nowrap;
+}
+
+
+.hero { overflow: hidden; }
+
+/* Join page hero floral */
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .hero { padding: 7rem 1.5rem 3rem; }
+  .stats { gap: 1.5rem; }
+  .filterRow { flex-direction: column; gap: 1rem; }
+  .tableWrapper { border-radius: var(--radius-sm); }
+  .table { font-size: 0.8rem; }
+  .table thead th, .table tbody td { padding: 0.75rem 0.8rem; }
+  .notesCell { display: none; }
+}
